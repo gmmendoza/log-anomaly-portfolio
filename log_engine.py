@@ -11,15 +11,15 @@ ANOMALY_THRESHOLD = 3
 TIME_WINDOW_SECONDS = 60
 
 MESSAGES = [
-    "INFO User logged in successfully",
-    "INFO Page '/home' loaded in 200ms",
-    "INFO User updated profile",
-    "WARN High memory usage detected (85%)",
-    "WARN Connection timeout on worker thread",
-    "ERROR 404 Not Found: '/assets/image.png'",
-    "ERROR 401 Unauthorized access attempt"
+    "INFO Usuario inició sesión correctamente",
+    "INFO Página '/home' cargada en 200ms",
+    "INFO Usuario actualizó su perfil",
+    "WARN Alto uso de memoria detectado (85%)",
+    "WARN Tiempo de espera agotado en hilo de trabajo",
+    "ERROR 404 No encontrado: '/assets/image.png'",
+    "ERROR 401 Intento de acceso no autorizado"
 ]
-ERROR_500 = "ERROR 500 Internal Server Error: Connection to DB refused"
+ERROR_500 = "ERROR 500 Error Interno: Conexión a la base de datos rechazada"
 
 class LogEngine:
     def __init__(self):
@@ -114,7 +114,7 @@ class LogEngine:
         
         if count > ANOMALY_THRESHOLD:
             self.anomalies_detected += 1
-            alert_msg = f"Rate Limit Exceeded: Burst of {count} HTTP 500 errors detected."
+            alert_msg = f"Límite Excedido: Ráfaga de {count} errores HTTP 500 detectada."
             self.alerts.appendleft({
                 "time": current_time.strftime("%Y-%m-%d %H:%M:%S"),
                 "message": alert_msg

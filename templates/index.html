@@ -1,18 +1,22 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Log Sentinel | Anomaly Detection</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <title>Log Sentinel | Detección de Anomalías</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@400;700&display=swap"
+        rel="stylesheet">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
+
 <body>
     <div class="background-orbs">
         <div class="orb orb-1"></div>
         <div class="orb orb-2"></div>
     </div>
-    
+
     <div class="container">
         <header class="glass-panel">
             <div class="header-content">
@@ -20,7 +24,7 @@
                     <span class="dot pulse"></span>
                     <h1>LogSentinel</h1>
                 </div>
-                <div class="badge">Live Monitoring Active</div>
+                <div class="badge">Monitoreo Activo</div>
             </div>
         </header>
 
@@ -28,19 +32,19 @@
             <!-- Stats Column -->
             <div class="stats-col">
                 <div class="stat-card glass-panel">
-                    <h3>Lines Processed</h3>
+                    <h3>Líneas Procesadas</h3>
                     <div class="value" id="stat-processed">0</div>
                 </div>
                 <div class="stat-card glass-panel">
-                    <h3>Total Warnings</h3>
+                    <h3>Advertencias</h3>
                     <div class="value warning-text" id="stat-warnings">0</div>
                 </div>
                 <div class="stat-card glass-panel">
-                    <h3>Total Errors</h3>
+                    <h3>Errores (Total)</h3>
                     <div class="value error-text" id="stat-errors">0</div>
                 </div>
                 <div class="stat-card glass-panel alert-card">
-                    <h3>Anomalies Detected</h3>
+                    <h3>Anomalías Detectadas</h3>
                     <div class="value critical-text" id="stat-anomalies">0</div>
                 </div>
             </div>
@@ -62,13 +66,14 @@
         </div>
 
         <div class="alerts-section glass-panel">
-            <h2><span class="icon">⚠️</span> Recent Anomalies</h2>
+            <h2><span class="icon">⚠️</span> Anomalías Recientes</h2>
             <div class="alerts-list" id="alerts-container">
-                <div class="empty-state">No anomalies detected yet. System is stable.</div>
+                <div class="empty-state">No se detectaron anomalías. El sistema está estable.</div>
             </div>
         </div>
     </div>
 
     <script src="{{ url_for('static', filename='js/main.js') }}"></script>
 </body>
+
 </html>

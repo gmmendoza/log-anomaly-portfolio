@@ -82,7 +82,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (data.logs && data.logs.length > 0) {
                     logContainer.innerHTML = data.logs.map(formatLogLine).join('');
                 } else {
-                    logContainer.innerHTML = '<div class="log-line log-time">Waiting for logs...</div>';
+                    logContainer.innerHTML = '<div class="log-line log-time">Esperando logs del servidor...</div>';
                 }
 
                 // Update Alerts
@@ -94,7 +94,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         </div>
                     `).join('');
                 } else {
-                    alertsContainer.innerHTML = '<div class="empty-state">No anomalies detected yet. System is stable.</div>';
+                    alertsContainer.innerHTML = '<div class="empty-state">No se detectaron anomalías. El sistema está estable.</div>';
                 }
             })
             .catch(error => console.error('Error fetching stats:', error));

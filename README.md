@@ -1,51 +1,51 @@
-# 🛡️ Log Sentinel: Real-time Anomaly Detection
+# 🛡️ Log Sentinel: Detector de Anomalías en Tiempo Real
 
-A robust, real-time log analysis and anomaly detection system built to demonstrate advanced system administration, concurrent programming, and data parsing skills.
+Un sistema robusto de análisis de logs y detección de anomalías en tiempo real, construido para demostrar habilidades avanzadas en administración de sistemas, programación concurrente y análisis de datos.
 
-## 📌 Project Overview
-**Log Sentinel** is designed to monitor server logs (`server.log`) in real-time, analyzing incoming data streams to detect critical failures. It utilizes sliding-window algorithms to identify bursts of HTTP 500 Internal Server Errors, immediately alerting administrators before systems crash.
+## 📌 Resumen del Proyecto
+**Log Sentinel** está diseñado para monitorear logs de servidor (`server.log`) en tiempo real, analizando flujos de datos entrantes para detectar fallas críticas. Utiliza un algoritmo de "ventana de tiempo" (*sliding-window*) para identificar ráfagas de errores HTTP 500, alertando inmediatamente a los administradores antes de que los sistemas colapsen.
 
-The project is split into an efficient **Python Backend Engine** that processes files via multi-threading and regex, and a **Glassmorphism Web Dashboard** that visualizes the state of the server in real-time.
+El proyecto se divide en un eficiente **Motor Backend en Python** que procesa archivos mediante múltiples hilos y expresiones regulares (Regex), y un **Dashboard Web (Glassmorphism)** que visualiza el estado del servidor en vivo.
 
-## 🚀 Key Features
-- **Concurrent Processing**: Employs Python `threading` to simultaneously generate mock server logs and read/analyze them in real-time without blocking.
-- **Efficient I/O (Tail-F)**: Streams file additions seamlessly without loading the entire file into memory.
-- **Regex Patter Matching**: Parses unstructured text logs into structured data (Timestamp, Severity, Message) using Python's `re` module.
-- **Sliding Window Algorithm**: Detects anomalies based on time-bound events (e.g., > 3 errors within a 60-second rolling window) using `collections.deque`.
-- **Real-time Web Dashboard**: A stunning UI built with HTML/CSS/JS and served via Flask, displaying live terminal feeds and critical alerts.
+## 🚀 Características Principales
+- **Procesamiento Concurrente**: Emplea `threading` en Python para generar logs simulados y analizarlos simultáneamente en tiempo real sin bloqueos.
+- **I/O Eficiente (Tail-F)**: Lee continuamente las nuevas adiciones al archivo sin cargar todo el documento en memoria.
+- **Análisis con Regex**: Transforma logs de texto desestructurado en datos estructurados (Marca de tiempo, Severidad, Mensaje) usando el módulo `re`.
+- **Algoritmo Sliding Window**: Detecta anomalías basadas en eventos limitados por tiempo (ej. > 3 errores en una ventana de 60 segundos) usando `collections.deque`.
+- **Dashboard Web en Tiempo Real**: Una interfaz moderna construida con HTML/CSS/JS y servida vía Flask, mostrando feeds de terminal en vivo y alertas críticas.
 
-## 🛠️ Technology Stack
-- **Backend Core**: Python 3.x
-- **Web Server**: Flask
+## 🛠️ Stack Tecnológico
+- **Core Backend**: Python 3.x
+- **Servidor Web**: Flask
 - **Frontend**: HTML5, Vanilla JavaScript, CSS3 (Glassmorphism & Flexbox/Grid)
 
-## ⚙️ How to Run Locally
+## ⚙️ Cómo Ejecutar Localmente
 
-### 1. Prerequisites
-Ensure you have Python installed. You will need `flask` to run the web dashboard.
+### 1. Requisitos
+Asegúrate de tener Python instalado. Necesitas `flask` para ejecutar el dashboard.
 ```bash
 pip install flask
 ```
 
-### 2. Start the System
-Navigate to the project folder and start the application:
+### 2. Iniciar el Sistema
+Navega a la carpeta del proyecto e inicia la aplicación:
 ```bash
 python app.py
 ```
 
-### 3. View the Dashboard
-Open your web browser and go to:
+### 3. Ver el Dashboard
+Abre tu navegador web y entra a:
 [http://localhost:5000](http://localhost:5000)
 
-*The dashboard will automatically update every second, streaming new logs and triggering visual alerts whenever the backend simulates a server anomaly.*
+*El dashboard se actualizará automáticamente cada segundo, mostrando nuevos logs y disparando alertas visuales cuando el backend simule una anomalía en el servidor.*
 
-## 🧠 Technical Architecture
+## 🧠 Arquitectura Técnica
 1. **log_engine.py**: 
-   - `_generator_thread`: Simulates a volatile server environment.
-   - `_reader_thread`: Parses the log file in real-time.
-   - `_check_anomalies`: Implements the sliding time window logic.
-2. **app.py**: A lightweight Flask wrapper that exposes the engine's real-time state via a JSON API (`/api/stats`).
-3. **static/js/main.js**: Polls the asynchronous API and dynamically updates the DOM using data-binding techniques.
+   - `_generator_thread`: Simula un entorno de servidor volátil.
+   - `_reader_thread`: Analiza el archivo de log en tiempo real.
+   - `_check_anomalies`: Implementa la lógica de la ventana de tiempo.
+2. **app.py**: Una envoltura ligera en Flask que expone el estado en tiempo real del motor a través de una API JSON (`/api/stats`).
+3. **static/js/main.js**: Realiza consultas (polling) asíncronas a la API y actualiza dinámicamente el DOM.
 
-## 🤝 Contact
-Created to demonstrate high-performance log parsing and modern web visualization.
+## 🤝 Contacto
+Creado para demostrar el análisis de logs de alto rendimiento y la visualización web moderna.
